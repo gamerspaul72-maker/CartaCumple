@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Cumpleaños</title>
+    <style>
+        /* CSS para el fondo de cumpleaños */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffeb3b, #ff4081); /* Gradiente festivo amarillo-rosa */
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Animación de confeti para fondo decorativo */
+        .confeti {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particula {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            opacity: 0.7;
+            animation: caer 5s linear infinite;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(-100%) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estilo para el botón en forma de carta (sobre) - Más grande */
+        .sobre {
+            position: relative;
+            width: 400px; /* Aumentado */
+            height: 300px; /* Aumentado */
+            background-color: #ffffff;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .sobre::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background-color: #ffeb3b; /* Parte superior del sobre */
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transition: transform 0.5s ease;
+        }
+
+        .sobre.abierto::before {
+            transform: translateY(-100%);
+        }
+
+        .mensaje {
+            position: absolute;
+            top: 30%; /* Ajustado para espacio */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px; /* Letras más grandes */
+            color: #ff4081;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .sobre.abierto .mensaje {
+            opacity: 1;
+        }
+
+        .sobre:not(.abierto) .mensaje {
+            display: none;
+        }
+
+        /* Nueva hoja que se levanta con el mensaje adicional */
+        .hoja {
+            position: absolute;
+            bottom: -100%; /* Inicialmente oculta abajo */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 60%;
+            background-color: #e0f7fa; /* Color de hoja, como papel */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column; /* Para apilar imagen y texto verticalmente */
+            justify-content: center;
+            align-items: center;
+            font-size: 28px; /* Letras más grandes */
+            color: #4caf50; /* Verde para "sapo verde" */
+            text-align: center;
+            opacity: 0;
+            transition: bottom 0.7s ease, opacity 0.7s ease;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .sobre.abierto .hoja {
+            bottom: 20%; /* Se levanta al abrir */
+            opacity: 1;
+        }
+
+        /* Estilo para el espacio de la imagen en la hoja */
+        .imagen-hoja {
+            max-width: 100%;
+            max-height: 50%; /* Limita la altura para dejar espacio al texto */
+            margin-bottom: 10px; /* Espacio entre imagen y texto */
+            border-radius: 5px; /* Opcional: bordes redondeados */
+        }
+
+        .texto-hoja {
+            margin: 0;
+        }
+
+        .sobre:not(.abierto)::after {
+            content: 'Abre la carta';
+            position: absolute;
+            bottom: 30px; /* Ajustado por tamaño mayor */
+            font-size: 24px; /* Letras más grandes */
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo con confeti animado -->
+    <div class="confeti"></div>
+
+    <!-- Botón en forma de carta -->
+    <div id="sobre" class="sobre">
+        <div class="hoja">
+            <img src="sapo.jpg" alt="Imagen personalizada" class="imagen-hoja">
+            <p class="texto-hoja">Sapo verde eres Tú</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript para animación de confeti
+        function crearConfeti() {
+            const confeti = document.querySelector('.confeti');
+            for (let i = 0; i < 50; i++) { // Crear 50 partículas de confeti
+                const particula = document.createElement('div');
+                particula.classList.add('particula');
+                particula.style.left = `${Math.random() * 100}%`;
+                particula.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`; // Colores aleatorios
+                particula.style.width = `${Math.random() * 10 + 5}px`;
+                particula.style.height = particula.style.width;
+                particula.style.animationDelay = `${Math.random() * 5}s`;
+                particula.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confeti.appendChild(particula);
+            }
+        }
+        crearConfeti();
+
+        // JavaScript para abrir la carta al clic
+        const sobre = document.getElementById('sobre');
+        sobre.addEventListener('click', function() {
+            sobre.classList.toggle('abierto');
+            if (sobre.classList.contains('abierto')) {
+                sobre.querySelector('.mensaje').style.display = 'block';
+                // La hoja se anima vía CSS
+            }
+        });
+    </script>
+</body>
+</html>
